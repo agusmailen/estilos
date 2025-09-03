@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone 15 Pro - ShopHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        /* Search in Header */
+        .header-search {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+            max-width: 500px;
+            margin: 0 30px;
+        }
+
+        .header-search-input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+            background: #f9fafb;
+        }
+
+        .header-search-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .header-search-btn {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-size: 14px;
+        }
+
+        .header-search-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #3b82f6;
+            background: #f1f5f9;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #3b82f6;
+            border: 2px solid #3b82f6;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 90px;
+            padding: 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .breadcrumb a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb-separator {
+            color: #cbd5e1;
+        }
+
+        /* Product Section */
+        .product-section {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        /* Product Gallery */
+        .product-gallery {
+            position: sticky;
+            top: 120px;
+        }
+
+        .main-image {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 16px;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .thumbnail-gallery {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            border: 2px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        .thumbnail:hover {
+            border-color: #3b82f6;
+        }
+
+        .thumbnail.active {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+        }
+
+        /* Product Info */
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .product-title {
+            font-size: 38px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .product-price {
+            font-size: 36px;
+            font-weight: 700;
+            color: #059669;
+        }
+
+        .product-description {
+            color: #64748b;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* Add to Cart */
+        .add-to-cart-section {
+            padding-top: 30px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .quantity-cart-wrapper {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 4px;
+            background: white;
+        }
+
+        .quantity-btn {
+            background: #f8fafc;
+            color: #3b82f6;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .quantity-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .quantity-display {
+            width: 60px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+            padding: 8px;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            flex: 1;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .add-to-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 16px;
+                flex-wrap: wrap;
+                height: auto;
+                min-height: 70px;
+            }
+
+            .header-search {
+                order: 3;
+                width: 100%;
+                margin: 10px 0;
+                max-width: none;
+            }
+
+            .main-content {
+                margin-top: 120px;
+                padding: 16px;
+            }
+
+            .product-section {
+                padding: 30px 20px;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .product-gallery {
+                position: static;
+            }
+
+            .main-image {
+                height: 300px;
+                font-size: 80px;
+            }
+
+            .product-title {
+                font-size: 28px;
+            }
+
+            .product-price {
+                font-size: 28px;
+            }
+
+            .product-description {
+                font-size: 16px;
+            }
+
+            .quantity-cart-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+
+            .quantity-selector {
+                align-self: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .thumbnail-gallery {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .thumbnail {
+                width: 60px;
+                height: 60px;
+                font-size: 20px;
+            }
+
+            .main-image {
+                height: 250px;
+                font-size: 60px;
+            }
+
+            .product-title {
+                font-size: 24px;
+            }
+
+            .product-price {
+                font-size: 24px;
+            }
+
+            .add-to-cart {
+                padding: 14px 24px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="logo">
+                <div class="logo-icon">🛍️</div>
+                <span>ShopHub</span>
+            </a>
+            
+            <div class="header-search">
+                <input 
+                    type="text" 
+                    class="header-search-input" 
+                    placeholder="Buscar productos..."
+                    id="headerSearchInput"
+                >
+                <button class="header-search-btn" id="headerSearchBtn">
+                    🔍
+                </button>
+            </div>
+            
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">Inicio</a>
+                <a href="productos.html" class="nav-link">Productos</a>
+                <a href="#" class="nav-link">Categorías</a>
+                <a href="login.html" class="btn-secondary">Iniciar Sesión</a>
+                <a href="register.html" class="btn-primary">Crear Cuenta</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb">
+            <a href="home.html">Inicio</a>
+            <span class="breadcrumb-separator">›</span>
+            <a href="productos.html">Productos</a>
+            <span class="breadcrumb-separator">›</span>
+            <a href="#">Tecnología</a>
+            <span class="breadcrumb-separator">›</span>
+            <span>iPhone 15 Pro</span>
+        </nav>
+
+        <!-- Product Section -->
+        <section class="product-section">
+            <div class="product-container">
+                <!-- Product Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image" id="mainImage">
+                        📱
+                    </div>
+                    <div class="thumbnail-gallery">
+                        <div class="thumbnail active" data-image="📱">📱</div>
+                        <div class="thumbnail" data-image="📱">📱</div>
+                        <div class="thumbnail" data-image="📱">📱</div>
+                        <div class="thumbnail" data-image="📱">📱</div>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1 class="product-title">iPhone 15 Pro</h1>
+                    
+                    <div class="product-price">$999.99</div>
+
+                    <p class="product-description">
+                        El iPhone 15 Pro redefine lo que es posible con un smartphone. Equipado con el revolucionario 
+                        chip A17 Pro, ofrece un rendimiento excepcional y eficiencia energética sin precedentes. Su 
+                        sistema de cámaras profesional de 48MP captura cada detalle con una claridad impresionante, 
+                        mientras que su diseño en titanio de grado aeroespacial lo hace increíblemente resistente 
+                        y elegante. La pantalla Super Retina XDR de 6.1 pulgadas ofrece colores vibrantes y un 
+                        contraste excepcional, perfecto para cualquier contenido.
+                    </p>
+
+                    <div class="add-to-cart-section">
+                        <div class="quantity-cart-wrapper">
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" id="decreaseBtn">−</button>
+                                <span class="quantity-display" id="quantity">1</span>
+                                <button class="quantity-btn" id="increaseBtn">+</button>
+                            </div>
+                            <button class="add-to-cart" id="addToCartBtn">
+                                🛒 Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Header search functionality
+            const headerSearchInput = document.getElementById('headerSearchInput');
+            const headerSearchBtn = document.getElementById('headerSearchBtn');
+
+            function handleSearch() {
+                const searchTerm = headerSearchInput.value.trim();
+                if (searchTerm) {
+                    window.location.href = `productos.html?search=${encodeURIComponent(searchTerm)}`;
+                } else {
+                    window.location.href = 'productos.html';
+                }
+            }
+
+            headerSearchBtn.addEventListener('click', handleSearch);
+            headerSearchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    handleSearch();
+                }
+            });
+
+            // Image gallery
+            const mainImage = document.getElementById('mainImage');
+            const thumbnails = document.querySelectorAll('.thumbnail');
+
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function() {
+                    // Remove active class from all thumbnails
+                    thumbnails.forEach(t => t.classList.remove('active'));
+                    // Add active class to clicked thumbnail
+                    this.classList.add('active');
+                    // Update main image
+                    const imageIcon = this.dataset.image;
+                    mainImage.textContent = imageIcon;
+                });
+            });
+
+            // Quantity selector
+            const decreaseBtn = document.getElementById('decreaseBtn');
+            const increaseBtn = document.getElementById('increaseBtn');
+            const quantityDisplay = document.getElementById('quantity');
+            let quantity = 1;
+
+            function updateQuantity() {
+                quantityDisplay.textContent = quantity;
+                decreaseBtn.disabled = quantity <= 1;
+            }
+
+            decreaseBtn.addEventListener('click', function() {
+                if (quantity > 1) {
+                    quantity--;
+                    updateQuantity();
+                }
+            });
+
+            increaseBtn.addEventListener('click', function() {
+                quantity++;
+                updateQuantity();
+            });
+
+            // Add to cart
+            const addToCartBtn = document.getElementById('addToCartBtn');
+            
+            addToCartBtn.addEventListener('click', function() {
+                const originalText = this.textContent;
+                this.textContent = '✅ Agregado al Carrito';
+                this.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = '';
+                }, 2000);
+            });
+
+            // Initialize
+            updateQuantity();
+        });
+    </script>
+</body>
+</html>
